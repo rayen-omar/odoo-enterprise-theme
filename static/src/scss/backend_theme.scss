@@ -1,0 +1,195 @@
+// ============================================================================
+// Odoo 19 Entreprise Theme - Universal Backend Styling (Odoo 17 / 18 / 19)
+// Pure UI layer: preserves native Odoo layout and business behavior.
+// ============================================================================
+
+header.o_navbar {
+    position: relative;
+    z-index: 1040;
+    background: transparent !important;
+}
+
+.o_main_navbar {
+    position: relative;
+    z-index: 1040;
+    background: $o-navbar-background !important;
+    background-color: $o-navbar-background !important;
+    border-bottom: $o-navbar-border-bottom !important;
+    padding: 0 10px;
+    gap: 2px;
+    align-items: center;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+
+    .o_ent_home_toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin-right: 4px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: $o-brand-primary;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease;
+
+        i {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: $o-navbar-entry-bg--hover;
+            color: $o-navbar-entry-color--hover;
+            outline: none;
+        }
+    }
+
+    .o_ent_brand_icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        object-fit: contain;
+        margin-right: 6px;
+        flex-shrink: 0;
+    }
+
+    .o_menu_brand {
+        color: $o-navbar-brand-color !important;
+        font-weight: 600 !important;
+        padding: 0 8px 0 4px !important;
+        height: 34px !important;
+        line-height: 34px !important;
+        border-radius: 6px;
+        align-items: center;
+
+        &:hover {
+            background-color: $o-navbar-entry-bg--hover !important;
+            color: $o-navbar-entry-color--active !important;
+        }
+    }
+
+    .o_menu_sections {
+        align-items: center;
+        gap: 2px;
+
+        .o_nav_entry,
+        .dropdown-toggle,
+        > button {
+            height: 34px !important;
+            line-height: 34px !important;
+            padding: 0 10px !important;
+            border-radius: 6px !important;
+            color: $o-navbar-entry-color !important;
+            font-weight: 500;
+            border: none !important;
+            background: transparent !important;
+
+            &:hover,
+            &:focus,
+            &.show {
+                background-color: $o-navbar-entry-bg--hover !important;
+                color: $o-navbar-entry-color--active !important;
+            }
+        }
+    }
+
+    .o_menu_systray {
+        align-items: center;
+        gap: 2px;
+
+        > div > button,
+        > div > a,
+        .o_nav_entry,
+        .dropdown-toggle {
+            height: 34px !important;
+            min-width: 34px;
+            padding: 0 8px !important;
+            border-radius: 6px !important;
+            color: $o-navbar-entry-color !important;
+            background: transparent !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+
+            &:hover,
+            &:focus {
+                background-color: $o-navbar-entry-bg--hover !important;
+                color: $o-navbar-entry-color--hover !important;
+            }
+        }
+
+        .o_user_menu .oe_topbar_name,
+        .o_switch_company_menu button,
+        .o_switch_company_menu .oe_topbar_name {
+            color: $o-navbar-brand-color !important;
+            font-weight: 500;
+        }
+
+        .badge {
+            color: #FFFFFF !important;
+        }
+    }
+
+    // Transparent Enterprise 19 topbar while Home Menu is open
+    &.o_ent_navbar_home_open {
+        background: transparent !important;
+        background-color: transparent !important;
+        border-bottom-color: transparent !important;
+        box-shadow: none !important;
+
+        .o_ent_brand_icon,
+        .o_menu_brand,
+        .o_menu_sections,
+        .o_navbar_breadcrumbs {
+            display: none !important;
+        }
+
+        .o_menu_systray {
+            background: transparent !important;
+
+            > div > button,
+            > div > a,
+            .o_nav_entry,
+            .dropdown-toggle,
+            .o_user_menu .oe_topbar_name,
+            .o_switch_company_menu button {
+                color: #2B2F3A !important;
+
+                &:hover,
+                &:focus {
+                    background-color: rgba(113, 75, 103, 0.10) !important;
+                    color: #111827 !important;
+                }
+            }
+        }
+    }
+}
+
+.o_form_view {
+    .o_form_sheet {
+        border-radius: 6px;
+    }
+
+    .o_notebook .o_notebook_headers .nav-tabs .nav-link.active {
+        color: $o-brand-primary;
+        border-bottom-color: $o-brand-primary;
+    }
+}
+
+.o_kanban_view .o_kanban_record {
+    border-radius: 6px;
+}
+
+.o-dropdown--menu,
+.dropdown-menu {
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.modal-content {
+    border-radius: 10px;
+}
