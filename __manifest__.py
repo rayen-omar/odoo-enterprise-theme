@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Odoo 19 Entreprise Theme",
-    "summary": "Thème d'interface universel Odoo Enterprise compatible Odoo 17, 18 et 19 (Home Menu 6 colonnes et barre épurée)",
+    "name": "Odoo Enterprise Theme",
+    "summary": "Modern Odoo 19 Enterprise-inspired backend theme for Odoo 17, 18, and 19 Community with 6-column Home Menu and per-company background image",
     "description": """
-Odoo 19 Entreprise Theme (Universel 17 / 18 / 19)
-=================================================
-Thème d'interface pur inspiré d'Odoo 19 Enterprise, 100 % compatible Odoo 17, 18 et 19 Community (aucune logique métier modifiée) :
-- Palette officielle Odoo Enterprise (#714B67 & #017E84)
-- Home Menu minimaliste 6 colonnes avec fond géométrique doux et barre supérieure transparente
-- Recherche instantanée discrète au clavier (applications et sous-menus)
-- Barre de navigation claire avec icône de l'application active
-- Page de connexion modernisée
+Odoo Enterprise Theme (Universal 17 / 18 / 19 Community)
+========================================================
+Give your Odoo Community instance a clean, modern Odoo Enterprise interface with zero impact on business logic:
+- Official Odoo Enterprise color palette (#714B67 & #017E84)
+- Full-screen 6-column Home Menu with transparent top bar and instant keyboard search
+- Customizable per-company Home Menu Background image from General Settings (up to 2560 px)
+- Clean white navigation bar with active application icon
+- Modernized login page
     """,
-    "version": "5.3.0",
+    "version": "19.0.5.3.0",
     "category": "Themes/Backend",
     "author": "BenAmorErp Solutions",
     "website": "https://www.benamor.tech",
