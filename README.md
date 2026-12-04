@@ -1,6 +1,4 @@
 <div align="center">
-  <img src="static/description/screenshots/banner.png" alt="Odoo Enterprise Theme Pro — Odoo 17, 18 & 19 Community" width="100%" />
-
   <h1>Odoo Enterprise Theme Pro</h1>
   <p><strong>L'interface officielle Odoo 19 Enterprise pour Odoo 17, 18 &amp; 19 Community — avec Home Menu 6 colonnes et fond d'écran personnalisable par société.</strong></p>
 
@@ -11,6 +9,8 @@
     <img src="https://img.shields.io/badge/Logique%20M%C3%A9tier-0%25%20Modifi%C3%A9e-22C55E?style=flat-square" alt="0% Business Impact" />
     <img src="https://img.shields.io/badge/Licence-LGPL--3-555555?style=flat-square" alt="LGPL-3" />
   </p>
+
+  <img src="static/description/screenshots/banner.png" alt="Odoo Enterprise Theme Pro — Odoo 17, 18 & 19 Community" width="100%" />
 </div>
 
 ---
@@ -25,9 +25,6 @@
 
 ### 3. Image de fond personnalisable par société (Paramètres)
 ![Réglage Home Menu Background](static/description/screenshots/settings_background.png)
-
-### 4. Barre supérieure épurée & Vues métier (CRM)
-![Barre supérieure et vue Kanban CRM](static/description/screenshots/crm_pipeline.png)
 
 ---
 
@@ -106,8 +103,7 @@ odoo19_entreprise_theme/
     │       ├── banner.png
     │       ├── home_menu.png
     │       ├── home_menu_custom_bg.png
-    │       ├── settings_background.png
-    │       └── crm_pipeline.png
+    │       └── settings_background.png
     └── src/
         ├── components/home_menu/
         │   ├── home_menu.js
