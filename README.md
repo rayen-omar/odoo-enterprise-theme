@@ -20,10 +20,13 @@
 ### 1. Page d'accueil plein écran (Home Menu 6 colonnes)
 ![Home Menu Odoo Enterprise](static/description/screenshots/home_menu.png)
 
-### 2. Image de fond personnalisable par société (Paramètres)
+### 2. Home Menu avec fond d'écran personnalisé (rendu réel)
+![Home Menu avec fond personnalisé](static/description/screenshots/home_menu_custom_bg.png)
+
+### 3. Image de fond personnalisable par société (Paramètres)
 ![Réglage Home Menu Background](static/description/screenshots/settings_background.png)
 
-### 3. Barre supérieure épurée & Vues métier (CRM)
+### 4. Barre supérieure épurée & Vues métier (CRM)
 ![Barre supérieure et vue Kanban CRM](static/description/screenshots/crm_pipeline.png)
 
 ---
@@ -102,6 +105,7 @@ odoo19_entreprise_theme/
     │   └── screenshots/
     │       ├── banner.png
     │       ├── home_menu.png
+    │       ├── home_menu_custom_bg.png
     │       ├── settings_background.png
     │       └── crm_pipeline.png
     └── src/
