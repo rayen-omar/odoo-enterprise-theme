@@ -1,7 +1,17 @@
 /** @odoo-module **/
 
-import { Component, useExternalListener, useRef, useState } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onWillUnmount,
+    useExternalListener,
+    useRef,
+    useState,
+} from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
+
+// Lightweight per-company URL cache to avoid flicker while refreshing in background
+const companyBgUrlCache = new Map();
 
 /**
  * Normalize app icon data across Odoo 17, 18, and 19.
@@ -50,13 +60,68 @@ export class EnterpriseHomeMenu extends Component {
 
     setup() {
         this.menuService = useService("menu");
+        this.orm = useService("orm");
+        this.companyService = useService("company");
         this.searchInput = useRef("searchInput");
+
+        const companyId = this.currentCompanyId;
+        const cachedUrl = companyId ? companyBgUrlCache.get(companyId) || null : null;
+
         this.state = useState({
             query: "",
             focusedIndex: 0,
+            bgUrl: cachedUrl,
+        });
+
+        this._isMounted = true;
+        this._syncBodyBgClass(cachedUrl);
+
+        onMounted(() => {
+            this._loadCompanyBackground();
+        });
+
+        onWillUnmount(() => {
+            this._isMounted = false;
+            document.body.classList.remove("o_ent_home_has_bg");
         });
 
         useExternalListener(window, "keydown", this.onWindowKeydown);
+    }
+
+    get currentCompanyId() {
+        return this.companyService?.currentCompany?.id || null;
+    }
+
+    get backgroundStyle() {
+        if (!this.state.bgUrl) {
+            return "";
+        }
+        return `background-image: url('${this.state.bgUrl}');`;
+    }
+
+    _syncBodyBgClass(url) {
+        document.body.classList.toggle("o_ent_home_has_bg", Boolean(url));
+    }
+
+    async _loadCompanyBackground() {
+        const companyId = this.currentCompanyId;
+        try {
+            const url = await this.orm.call(
+                "res.company",
+                "get_home_menu_background_url",
+                companyId ? [companyId] : []
+            );
+            const normalizedUrl = url || null;
+            if (companyId) {
+                companyBgUrlCache.set(companyId, normalizedUrl);
+            }
+            if (this._isMounted) {
+                this.state.bgUrl = normalizedUrl;
+                this._syncBodyBgClass(normalizedUrl);
+            }
+        } catch {
+            // Gracefully fall back to the built-in Enterprise theme backdrop
+        }
     }
 
     get apps() {

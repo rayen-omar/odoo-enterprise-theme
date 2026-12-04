@@ -5,6 +5,8 @@
         <t t-portal="'body'">
             <div
                 class="o_ent_home_menu"
+                t-att-class="{ o_ent_has_bg_image: Boolean(state.bgUrl) }"
+                t-att-style="backgroundStyle"
                 t-on-click.self="onBackdropClick"
                 role="dialog"
                 aria-label="Menu Applications"

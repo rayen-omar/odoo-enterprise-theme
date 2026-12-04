@@ -12,14 +12,17 @@ Thème d'interface pur inspiré d'Odoo 19 Enterprise, 100 % compatible Odoo 17, 
 - Barre de navigation claire avec icône de l'application active
 - Page de connexion modernisée
     """,
-    "version": "5.2.0",
+    "version": "5.3.0",
     "category": "Themes/Backend",
     "author": "Custom",
     "license": "LGPL-3",
     "depends": [
         "web",
+        "base_setup",
     ],
-    "data": [],
+    "data": [
+        "views/res_config_settings_views.xml",
+    ],
     "assets": {
         "web._assets_primary_variables": [
             (
