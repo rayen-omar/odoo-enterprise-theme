@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <!-- Universal NavBar patch compatible with Odoo 17, 18, and 19 -->
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//nav[hasclass('o_main_navbar')]" position="attributes">
+            <attribute name="t-att-class">{ 'o_ent_navbar_home_open': enterpriseState.homeMenuOpen }</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.NavBar.AppsMenu']" position="replace">
+            <div t-if="!isScopedApp" class="o_navbar_apps_menu d-flex align-items-center">
+                <button
+                    type="button"
+                    class="o_ent_home_toggle"
+                    data-hotkey="h"
+                    title="Menu Applications (Alt+H)"
+                    t-on-click="toggleEnterpriseHomeMenu"
+                >
+                    <i t-att-class="enterpriseState.homeMenuOpen ? 'oi oi-chevron-left' : 'oi oi-apps'"/>
+                </button>
+            </div>
+        </xpath>
+        <xpath expr="//DropdownItem[contains(@class, 'o_menu_brand')]" position="before">
+            <img
+                t-if="!(this.ui and this.ui.isSmall) and currentAppIconSrc"
+                t-att-src="currentAppIconSrc"
+                class="o_ent_brand_icon d-none d-md-inline-block"
+                alt=""
+            />
+        </xpath>
+        <xpath expr="//header[hasclass('o_navbar')]" position="inside">
+            <EnterpriseHomeMenu
+                t-if="enterpriseState.homeMenuOpen"
+                onClose="() => this.closeEnterpriseHomeMenu()"
+            />
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="odoo19_entreprise_theme.EnterpriseHomeMenu">
+        <t t-portal="'body'">
+            <div
+                class="o_ent_home_menu"
+                t-att-class="{ o_ent_has_bg_image: !!state.bgUrl }"
+                t-att-style="backgroundStyle"
+                t-on-click.self="onBackdropClick"
+                role="dialog"
+                aria-label="Menu Applications"
+            >
+                <div class="o_ent_home_inner">
+                    <!-- Hidden until user starts typing (exact Odoo 19 Enterprise behavior) -->
+                    <div t-if="state.query" class="o_ent_home_search">
+                        <i class="fa fa-search" aria-hidden="true"/>
+                        <input
+                            type="text"
+                            t-ref="searchInput"
+                            t-model="state.query"
+                            t-on-input="onSearchInput"
+                            placeholder="Rechercher..."
+                            autocomplete="off"
+                            spellcheck="false"
+                        />
+                        <button type="button" title="Effacer" t-on-click="clearSearch">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+
+                    <!-- 6-Column Odoo 19 Enterprise Apps Grid -->
+                    <div t-if="filteredApps.length" class="o_ent_apps_grid">
+                        <a
+                            t-foreach="filteredApps"
+                            t-as="app"
+                            t-key="app.id"
+                            t-att-href="getMenuHref(app)"
+                            t-att-data-menu-xmlid="app.xmlid"
+                            class="o_ent_app_tile"
+                            t-att-class="{ o_ent_focused: state.focusedIndex === app_index }"
+                            t-on-click.prevent="() => this.selectMenu(app)"
+                        >
+                            <div class="o_ent_app_icon_box">
+                                <t t-set="iconSrc" t-value="getAppIconSrc(app)"/>
+                                <img
+                                    t-if="iconSrc"
+                                    t-att-src="iconSrc"
+                                    t-att-alt="app.name"
+                                />
+                                <t t-else="">
+                                    <t t-set="faIcon" t-value="getFaIcon(app)"/>
+                                    <div
+                                        t-if="faIcon"
+                                        class="o_ent_app_icon_fa"
+                                        t-attf-style="color: {{ faIcon.color }}; background-color: {{ faIcon.bg }};"
+                                    >
+                                        <i t-att-class="faIcon.iconClass"/>
+                                    </div>
+                                    <div t-else="" class="o_ent_app_icon_fallback">
+                                        <t t-esc="(app.name || '?').slice(0, 1).toUpperCase()"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <span class="o_ent_app_label" t-esc="app.name"/>
+                        </a>
+                    </div>
+
+                    <!-- Sub-menu results (only while searching) -->
+                    <div t-if="filteredMenuItems.length" class="o_ent_menu_results">
+                        <a
+                            t-foreach="filteredMenuItems"
+                            t-as="item"
+                            t-key="item.id"
+                            t-att-href="getMenuHref(item)"
+                            class="o_ent_menu_result_item"
+                            t-att-class="{ o_ent_focused: state.focusedIndex === filteredApps.length + item_index }"
+                            t-on-click.prevent="() => this.selectMenu(item)"
+                        >
+                            <span t-esc="item.name"/>
+                            <span class="o_ent_menu_result_path" t-esc="item.breadcrumb"/>
+                        </a>
+                    </div>
+
+                    <div t-if="!filteredApps.length and !filteredMenuItems.length" class="o_ent_empty_state">
+                        Aucun résultat pour « <strong t-esc="state.query"/> »
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+
+</templates>
