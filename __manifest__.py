@@ -14,8 +14,12 @@ Thème d'interface pur inspiré d'Odoo 19 Enterprise, 100 % compatible Odoo 17, 
     """,
     "version": "5.3.0",
     "category": "Themes/Backend",
-    "author": "Custom",
+    "author": "BenAmorErp Solutions",
+    "website": "https://www.benamor.tech",
     "license": "LGPL-3",
+    "images": [
+        "static/description/screenshots/banner.png",
+    ],
     "depends": [
         "web",
         "base_setup",
