@@ -23,10 +23,13 @@
 ### 2. Home Menu avec fond d'écran personnalisé (rendu réel)
 ![Home Menu avec fond personnalisé](static/description/screenshots/home_menu_custom_bg.png)
 
-### 3. Image de fond personnalisable par société (Paramètres)
+### 3. Recherche instantanée au clavier (applications & sous-menus)
+![Recherche instantanée au clavier](static/description/screenshots/home_menu_search.png)
+
+### 4. Image de fond personnalisable par société (Paramètres)
 ![Réglage Home Menu Background](static/description/screenshots/settings_background.png)
 
-### 4. Vue Formulaire & Barre supérieure épurée (Ventes)
+### 5. Vue Formulaire & Interface moderne (Ventes)
 ![Formulaire Ventes Odoo Enterprise](static/description/screenshots/sales_form.png)
 
 ---
@@ -106,6 +109,7 @@ odoo19_entreprise_theme/
     │       ├── banner.png
     │       ├── home_menu.png
     │       ├── home_menu_custom_bg.png
+    │       ├── home_menu_search.png
     │       ├── settings_background.png
     │       └── sales_form.png
     └── src/
