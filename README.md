@@ -68,21 +68,31 @@
 
 ---
 
-## Installation
+## Guide d'installation rapide
 
-### Option 1 — Via `addons_path` (recommandé)
+### Méthode 1 — Importer le fichier `.zip` (le plus simple)
+
+1. **Téléchargez le fichier `.zip`** du module (`odoo19_entreprise_theme.zip`).
+2. **Activez le Mode Développeur** (*Paramètres → Activer le mode développeur*).
+3. **Allez dans `Apps`**, puis cliquez sur **`Importer un module`** dans la barre de menu en haut *(entouré en rouge ci-dessous)*.
+4. Cliquez sur **Charger votre fichier**, sélectionnez le fichier **`.zip`** du module puis cliquez sur **Installer** *(puis rafraîchissez la page avec `Ctrl + Shift + R`)*.
+
+![Importer un module dans Apps](static/description/screenshots/install_import_module.png)
+
+> 🎉🎊🥳 **Félicitations ! Vous avez maintenant le thème Odoo Enterprise dans votre version Odoo Community !** ✨🚀
+
+### Méthode 2 — Via `addons_path` (serveur / Git)
 
 ```bash
 git clone https://github.com/rayen-omar/odoo-enterprise-theme.git odoo19_entreprise_theme
 ```
 
 1. Placez `odoo19_entreprise_theme` dans votre dossier `addons_path` et redémarrez Odoo.
-2. Activez le **Mode Développeur** → **Applications** → **Mettre à jour la liste des applications**.
+2. Activez le **Mode Développeur** → **Apps** → **Mettre à jour la liste des Apps**.
 3. Recherchez **Odoo 19 Entreprise Theme** et cliquez sur **Activer**.
 
-### Option 2 — Mise à jour en ligne de commande
-
 ```bash
+# Mise à jour en ligne de commande
 odoo-bin -c /chemin/vers/odoo.conf -d <nom_base> -u odoo19_entreprise_theme --stop-after-init
 ```
 
@@ -111,7 +121,8 @@ odoo19_entreprise_theme/
     │       ├── home_menu_custom_bg.png
     │       ├── home_menu_search.png
     │       ├── settings_background.png
-    │       └── sales_form.png
+    │       ├── sales_form.png
+    │       └── install_import_module.png
     └── src/
         ├── components/home_menu/
         │   ├── home_menu.js
