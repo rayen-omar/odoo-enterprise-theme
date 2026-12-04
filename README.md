@@ -26,6 +26,9 @@
 ### 3. Image de fond personnalisable par société (Paramètres)
 ![Réglage Home Menu Background](static/description/screenshots/settings_background.png)
 
+### 4. Vue Formulaire & Barre supérieure épurée (Ventes)
+![Formulaire Ventes Odoo Enterprise](static/description/screenshots/sales_form.png)
+
 ---
 
 ## Fonctionnalités principales
@@ -103,7 +106,8 @@ odoo19_entreprise_theme/
     │       ├── banner.png
     │       ├── home_menu.png
     │       ├── home_menu_custom_bg.png
-    │       └── settings_background.png
+    │       ├── settings_background.png
+    │       └── sales_form.png
     └── src/
         ├── components/home_menu/
         │   ├── home_menu.js
