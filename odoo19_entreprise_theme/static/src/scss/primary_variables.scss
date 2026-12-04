@@ -1,0 +1,27 @@
+// ============================================================================
+// Odoo 19 Entreprise Theme - Universal Primary Variables (Odoo 17 / 18 / 19)
+// ============================================================================
+
+$o-enterprise-color: #714B67 !default;
+$o-enterprise-action-color: #017E84 !default;
+
+$o-brand-odoo: $o-enterprise-color !default;
+$o-brand-primary: $o-enterprise-color !default;
+$o-action: $o-enterprise-action-color !default;
+
+$o-webclient-background-color: #F4F5F7 !default;
+$o-view-background-color: #FFFFFF !default;
+
+$o-navbar-height: 46px !default;
+$o-navbar-background: #FFFFFF !default;
+$o-navbar-border-bottom: 1px solid #E5E7EB !default;
+$o-navbar-entry-color: #374151 !default;
+$o-navbar-entry-color--hover: #111827 !default;
+$o-navbar-entry-bg--hover: rgba(113, 75, 103, 0.08) !default;
+$o-navbar-entry-color--active: #714B67 !default;
+$o-navbar-entry-bg--active: rgba(113, 75, 103, 0.12) !default;
+$o-navbar-entry-border-radius: 6px !default;
+$o-navbar-brand-color: #111827 !default;
+$o-navbar-brand-font-size: 1.05em !default;
+$o-navbar-badge-color: #FFFFFF !default;
+$o-navbar-badge-text-shadow: none !default;
