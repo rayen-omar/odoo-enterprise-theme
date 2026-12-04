@@ -61,7 +61,7 @@ export class EnterpriseHomeMenu extends Component {
     setup() {
         this.menuService = useService("menu");
         this.orm = useService("orm");
-        this.companyService = useService("company");
+        this.companyService = this.env.services.company || null;
         this.searchInput = useRef("searchInput");
 
         const companyId = this.currentCompanyId;
@@ -119,7 +119,7 @@ export class EnterpriseHomeMenu extends Component {
                 this.state.bgUrl = normalizedUrl;
                 this._syncBodyBgClass(normalizedUrl);
             }
-        } catch {
+        } catch (_err) {
             // Gracefully fall back to the built-in Enterprise theme backdrop
         }
     }
