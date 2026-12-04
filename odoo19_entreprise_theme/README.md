@@ -122,7 +122,8 @@ odoo19_entreprise_theme/
     │       ├── home_menu_search.png
     │       ├── settings_background.png
     │       ├── sales_form.png
-    │       └── install_import_module.png
+    │       ├── install_import_module.png
+    │       └── benamor_logo.png
     └── src/
         ├── components/home_menu/
         │   ├── home_menu.js
@@ -145,3 +146,17 @@ odoo19_entreprise_theme/
 - **Dépendances** : `web`, `base_setup`
 - **Auteur** : BenAmorErp Solutions — [www.benamor.tech](https://www.benamor.tech)
 - **Licence** : `LGPL-3`
+
+---
+
+## Contact & Support
+
+<p align="center">
+  <img src="static/description/screenshots/benamor_logo.png" alt="BenAmorErp Solutions" width="180" />
+</p>
+
+<p align="center">
+  <strong>BenAmorErp Solutions</strong><br/>
+  🌐 Site web : <a href="https://www.benamor.tech">www.benamor.tech</a><br/>
+  💬 WhatsApp : <a href="https://wa.me/21695129848">+216 95 129 848</a> (<code>95129848</code>)
+</p>
